@@ -53,13 +53,27 @@ function checkInputs() {
     });
 
     if (formIsValid) {
-        // Limpar os campos do formulário
-        username.value = "";
-        email.value = "";
-        password.value = "";
-        passwordConfirmation.value = "";
-        alert("O formulário foi enviado com sucesso!");
+        // Aguarda o próximo frame para garantir que a UI de validação seja renderizada antes do alert.
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                alert("O formulário foi enviado com sucesso!");
+                resetForm();
+            });
+        });
     }
+}
+
+function resetForm() {
+    form.reset();
+
+    const formControls = form.querySelectorAll(".form-control");
+
+    formControls.forEach((formControl) => {
+        formControl.className = "form-control";
+
+        const small = formControl.querySelector("small");
+        small.innerText = "";
+    });
 }
 
 function setErrorFor(input, message) {
