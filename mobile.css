@@ -1,0 +1,10 @@
+@media (max-width: 1024px) {
+    body {
+        overflow-x: hidden;
+    }
+}
+
+.container {
+  width: 90%;
+  max-width: 400px;
+}
